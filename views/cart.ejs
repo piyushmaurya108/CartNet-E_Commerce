@@ -1,0 +1,89 @@
+   
+   <%- include('partials/header') %>
+
+ 
+      <!-- PRODUCTS -->
+      
+  <!-- MAIN -->
+  <main class="flex-1 px-10 py-6">
+    <div class="flex flex-row gap-6">
+        <div class="w-3/4">
+        <h2 class="text-2xl font-semibold mb-6">Item in Cart </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% cartitems.forEach(function(product) { %>
+            <div class="bg-cardbg rounded-lg overflow-hidden shadow-lg">
+              <div class="w-full h-48 bg-[<%= product.bgcolor %>] flex items-center justify-center">
+                <img class="max-w-full max-h-full object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>">
+              </div>
+              <div class=" flex flex-row justify-between p-4 bg-[<%= product.panelcolor %>] text-[<%= product.textcolor %>]">
+                <div>
+                <h3 class="text-lg font-semibold"><%= product.name %></h3>
+                <p class="text-sm">Price: $<%= product.price %></p>
+                <% if (product.discount > 0) { %>
+                  <p class="text-sm">Discount: <%= product.discount %>%</p>
+                <% } %>
+                </div>
+                <div>
+                        <a href="/addtocart/<%= product._id %>"   >
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Add to Cart
+                        </a>
+                 </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+      </div> 
+      <!-- final bill  -->
+      <div class="w-1/4 flex flex-col">
+       <div class="mb-6">
+  <% let total = 0; %>
+
+  <% cartitems.forEach(function(product) { %>
+    <div class="flex justify-between mb-2">
+      <span><%= product.name %></span>
+      <span>$<%= product.price %></span>
+    </div>
+
+    <% total += product.price; %>
+  <% }) %>
+
+  <!-- Divider -->
+  <hr class="my-4 border-gray-300">
+
+  <!-- Total -->
+  <div class="flex justify-between font-semibold text-lg">
+    <span>Total</span>
+    <span  class="text-green-500">$<%= total %></span>
+  </div>
+   <% if(cartitems.length > 0){ %>
+  <a href="/checkout"> <button class="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">Checkout</button> 
+    </a>
+    <% } %>  
+</div>
+
+
+        <div class="mb-6">
+
+           </div>
+        </div>
+    <!-- //end  -->
+        <div>
+           
+             
+          </div>
+        </div>
+      </div>
+
+     
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-900 text-center text-muted text-sm py-4">
+    © 2026 CartNet. All rights reserved.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!-- filepath: c:\Users\PIYUSH MAURYA\OneDrive\codes\app dev\bag_ecom\views\profile.ejs -->
+<%- include('partials/header') %>
+
+<main class="flex-1 px-10 py-8">
+  <% if(success && success.length > 0) { %>
+    <div class="bg-green-500 text-white text-center px-10 py-3 rounded mb-6">
+      <%= success %>
+    </div>
+  <% } %>
+
+  <div class="max-w-2xl mx-auto">
+    <h2 class="text-4xl font-bold mb-8">My Profile</h2>
+
+    <!-- Profile Info Card -->
+    <div class="bg-cardbg border border-white/5 rounded-2xl p-8 shadow-xl mb-8">
+      <div class="mb-6">
+        <h3 class="text-xl font-semibold mb-4">Profile Information</h3>
+        
+        <div class="space-y-4">
+          <div>
+            <label class="text-muted text-sm">Full Name</label>
+            <p class="text-lg font-medium"><%= user.fullname %></p>
+          </div>
+          
+          <div>
+            <label class="text-muted text-sm">Email</label>
+            <p class="text-lg font-medium"><%= user.email %></p>
+          </div>
+          
+          <div>
+            <label class="text-muted text-sm">Contact Number</label>
+            <p class="text-lg font-medium"><%= user.contact ? user.contact : "Not provided" %></p>
+          </div>
+        </div>
+      </div>
+
+      <% if(user.picture) { %>
+        <div>
+          <label class="text-muted text-sm">Profile Picture</label>
+                 
+          <img src="data:image/jpeg;base64,<%= user.picture.toString('base64') %>" 
+               alt="Profile" 
+               class="w-32 h-32 rounded-lg object-cover mt-2">
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Update Profile Form -->
+    <div class="bg-cardbg border border-white/5 rounded-2xl p-8 shadow-xl">
+      <h3 class="text-xl font-semibold mb-6">Update Profile</h3>
+      
+      <form action="/profile/update" method="post" enctype="multipart/form-data" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium mb-2">Contact Number</label>
+          <input 
+            type="tel" 
+            name="contact" 
+            value="<%= user.contact ? user.contact : '' %>"
+            placeholder="Enter your contact number"
+            class="w-full bg-transparent border border-white/10 px-4 py-3 rounded-lg focus:outline-none focus:border-primary transition"
+          />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">Profile Picture</label>
+          <input 
+            type="file" 
+            name="profileimage" 
+            accept="image/*"
+            class="w-full bg-transparent border border-white/10 px-4 py-3 rounded-lg focus:outline-none focus:border-primary transition cursor-pointer"
+          />
+          <p class="text-muted text-sm mt-2">Supported formats: JPG, PNG, GIF</p>
+        </div>
+
+        <button 
+          type="submit"
+          class="w-full bg-primary hover:bg-red-600 text-white font-bold py-3 px-6 rounded-lg transition"
+        >
+          Update Profile
+        </button>
+      </form>
+    </div>
+
+    <!-- Back to Shop -->
+    <div class="mt-8 text-center">
+      <a href="/shop" class="text-primary hover:text-red-600 transition">← Back to Shop</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

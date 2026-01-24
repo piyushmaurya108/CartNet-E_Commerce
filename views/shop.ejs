@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CartNet | Login & Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FE4C50',
+            darkbg: '#050816',
+            cardbg: '#0F172A',
+            muted: '#9CA3AF',
+             nvbar:'#0A2540'
+              
+          }
+        }
+      }
+    }
+  </script>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#050816] to-[#0B0F2A] text-white flex flex-col">
+   <% if(success && success.length > 0) { %>
+    <div class="bg-blue-500 text-white text-center px-10 py-2">
+      <%= success %>
+    </div>
+  <% } %>
+
+   <% if(placed && placed.length > 0) { %>
+    <div class="bg-blue-500 text-white text-center px-10 py-2">
+      <%= placed %>
+    </div>
+  <% } %>
+  <!-- NAVBAR -->
+  <header class=" bg-nvbar px-10 py-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold">
+     <a href="/shop"> Cart <span class="text-primary">Net</span></a>
+    </h1>
+  <% var loggedin = typeof loggedin !== "undefined" ? loggedin :true %>
+     <% if(loggedin ){ %>
+          <div class=" flex  gap-6" >
+                     <a href="/shop">Shop</a>
+                     <a href="/cart">Cart</a>
+                     <a href="/profile">My Account</a>
+                     <a  class="text-red-600 hover:text-red-800" href="/users/logout">Logout</a>
+                     
+             </div>
+
+
+      <% }%>
+       <!-- <div class="flex gap-6">
+      <% if(loggedin) { %>
+        <a href="/shop">Shop</a>
+        <a href="/cart">Cart</a>
+        <a href="/account">My Account</a>
+        <a class="text-red-600 hover:text-red-800" href="/users/logout">Logout</a>
+      <% } else { %>
+        
+      <% } %>
+    </div> -->
+             
+    </a>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1 px-10 py-6">
+    <div class="flex flex-row gap-6">
+      <!-- SIDEBAR -->
+      <div class="w-1/4 flex flex-col">
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold mb-2">Sort by</h3>
+          <form action="/shop" method="post">
+            <select class="w-full px-3 py-2 bg-white text-black rounded border border-gray-300" name="sortBy" id="sortBy">
+              <option value="popular">Popular</option>
+              <option value="newest">Newest</option>
+            </select>
+          </form>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold mb-2">Collections</h3>
+          <div class="flex flex-col">
+            <a class="mb-2 hover:text-primary transition" href="">New Collection</a>
+            <a class="mb-2 hover:text-primary transition" href="">All Products</a>
+            <a class="mb-2 hover:text-primary transition" href="">Discounted Products</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-lg font-semibold mb-2">Filters</h3>
+          <div class="flex flex-col">
+            <a class="mb-2 hover:text-primary transition" href="">Filter by</a>
+            <a class="mb-2 hover:text-primary transition" href="">Availability</a>
+            <a class="mb-2 hover:text-primary transition" href="">Discounted Products</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="w-3/4">
+        <h2 class="text-2xl font-semibold mb-6">All Products</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <% products.forEach(function(product) { %>
+            <div class="bg-cardbg rounded-lg overflow-hidden shadow-lg">
+              <div class="w-full h-48 bg-[<%= product.bgcolor %>] flex items-center justify-center">
+                <img class="max-w-full max-h-full object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="<%= product.name %>">
+              </div>
+              <div class=" flex flex-row justify-between p-4 bg-[<%= product.panelcolor %>] text-[<%= product.textcolor %>]">
+                <div>
+                <h3 class="text-lg font-semibold"><%= product.name %></h3>
+                <p class="text-sm">Price: $<%= product.price %></p>
+                <% if (product.discount > 0) { %>
+                  <p class="text-sm">Discount: <%= product.discount %>%</p>
+                <% } %>
+                </div>
+                <div>
+                        <a href="/addtocart/<%= product._id %>"   >
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Add to Cart
+                        </a>
+                 </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-900 text-center text-muted text-sm py-4">
+    © 2026 CartNet. All rights reserved.
+  </footer>
+
+</body>
+</html>

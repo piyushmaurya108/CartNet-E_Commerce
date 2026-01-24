@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CartNet | Login & Register</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FE4C50',
+            darkbg: '#050816',
+            cardbg: '#0F172A',
+            muted: '#9CA3AF',
+             nvbar:'#0A2540'
+              
+          }
+        }
+      }
+    }
+  </script>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#050816] to-[#0B0F2A] text-white flex flex-col">
+  
+  <!-- NAVBAR -->
+  <header class=" bg-nvbar px-10 py-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold">
+     <a href="/shop"> Cart <span class="text-primary">Net</span></a>
+    </h1>
+  <% var loggedin = typeof loggedin !== "undefined" ? loggedin :true %>
+     <% if(loggedin ){ %>
+          <div class=" flex  gap-6" >
+                     <a href="/shop">Shop</a>
+                     <a href="/cart">Cart</a>
+                     <a href="/profile">My Account</a>
+                     <a  class="text-red-600 hover:text-red-800" href="/users/logout">Logout</a>
+                     
+             </div>
+
+
+      <% }%>
+       <!-- <div class="flex gap-6">
+      <% if(loggedin) { %>
+        <a href="/shop">Shop</a>
+        <a href="/cart">Cart</a>
+        <a href="/account">My Account</a>
+        <a class="text-red-600 hover:text-red-800" href="/users/logout">Logout</a>
+      <% } else { %>
+        
+      <% } %>
+    </div> -->
+             
+    </a>
+  </header>

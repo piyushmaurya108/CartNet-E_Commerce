@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CartNet | Create Product</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#FE4C50',
+            darkbg: '#050816',
+            cardbg: '#0F172A',
+            muted: '#9CA3AF',
+            nvbar: '#0A2540'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-[#050816] to-[#0B0F2A] text-white flex flex-col">
+
+  <% if(success && success.length > 0) { %>
+    <div class="bg-blue-500 text-white text-center px-10 py-2">
+      <%= success %>
+    </div>
+  <% } %>
+
+  <!-- NAVBAR -->
+  <header class="bg-nvbar px-10 py-6 flex justify-between items-center">
+    <h1 class="text-3xl font-bold">
+      <a href="/shop">Cart<span class="text-primary">Net</span></a>
+    </h1>
+    <a href="/logout" class="text-sm px-5 py-2 rounded-full bg-primary hover:bg-red-600 transition">
+      Logout
+    </a>
+  </header>
+
+  <main class="flex-1 px-10 py-6">
+    <div class="flex flex-row gap-20">
+      <!-- Sidebar -->
+      <div class="flex flex-col w-1/4">
+        <a class="mb-4 text-lg hover:text-primary transition" href="/shop">All Products</a>
+        <a class="mb-4 text-lg hover:text-primary transition" href="/owners/admin">Create New Product</a>
+      </div>
+
+      <!-- Create Product Form -->
+      <div class="w-3/4">
+        <h2 class="text-2xl font-semibold mb-6">Create New Product</h2>
+        <form action="/products/create" method="post" enctype="multipart/form-data" class="bg-cardbg border border-white/5 rounded-2xl p-8 shadow-xl">
+          <div class="mb-6">
+            <h3 class="text-xl font-medium mb-4">Product Details</h3>
+            <div class="mb-4">
+              <label class="block text-sm font-medium mb-2">Product Image</label>
+              <input type="file" class="w-full py-2 px-4 bg-white text-black rounded border border-gray-300" name="image" required />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <input type="text" name="name" placeholder="Product Name" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+              <input type="number" name="price" placeholder="Product Price" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+              <input type="text" name="discount" placeholder="Discount Price" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-medium mb-4">Panel Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <input type="text" name="bgcolor" placeholder="Background Color" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+              <input type="text" name="panelcolor" placeholder="Panel Color" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+              <input type="text" name="textcolor" placeholder="Text Color" class="py-2 px-4 bg-white text-black rounded border border-gray-300" required />
+            </div>
+          </div>
+
+          <button class="bg-primary hover:bg-red-600 text-white font-bold py-2 px-6 rounded transition" type="submit">Create New Product</button>
+        </form>
+      </div>
+    </div>
+  </main>
+<%- include('partials/footer') %>
