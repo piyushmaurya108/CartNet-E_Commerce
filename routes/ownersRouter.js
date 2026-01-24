@@ -4,6 +4,8 @@ const express = require("express");
 const router = express.Router();
 const  ownerModel = require("../models/owner-model");
 const { render } = require("ejs");
+const isLoggedin = require("../middlewares/isLoggedin");
+const isAdmin = require("../middlewares/isAdmin");
 
 router.get("/", function (req, res) {
     res.send("hi its working");
@@ -34,7 +36,8 @@ let{fullname ,
    res.status(201).send("we created a new owner ") ;
 });
 }
-router.get("/admin", async function (req, res) {
+
+router.get("/admin",isLoggedin, isAdmin, async function (req, res) {
     let success =  req.flash("success");
     res.render("createproduct",{success});
 })

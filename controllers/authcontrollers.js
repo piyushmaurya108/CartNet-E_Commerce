@@ -6,6 +6,7 @@ const { generateToken } = require("../utils/generateToken");
 
 module.exports.registerUser = async function (req, res) {
     try {
+
         let { email, fullname, password } = req.body;
         let user = await userModel.findOne({ email: email });
         if (user) return res.status(401).send("You already have an account");
@@ -21,6 +22,7 @@ module.exports.registerUser = async function (req, res) {
                     });
                     let token = generateToken(user);
                     res.cookie("token", token);
+
                     res.redirect("/shop");
                 }
             });
@@ -31,19 +33,30 @@ module.exports.registerUser = async function (req, res) {
     }
 };
 
+
 module.exports.loginUser = async function (req, res) {
+
     let { email, password } = req.body;
     let user = await userModel.findOne({ email: email });
     if (!user) return res.send("Email or password incorrect");
     
     bcrypt.compare(password, user.password, function (err, result) {
-        if (result) {
+
+         if(result && user.role === "admin") {
             let token = generateToken(user);
             res.cookie("token", token);
+            res.redirect("/owners/admin");
+
+        } else  if (result) {
+            let token = generateToken(user);
+            res.cookie("token", token);
+           
             res.redirect("/shop");
-        } else {
+        } 
+        else {
             return res.send("Email or password incorrect");
         }
+
     });
 };
 

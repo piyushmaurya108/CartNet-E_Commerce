@@ -3,8 +3,6 @@ const express = require("express");
  const  userModel = require("../models/user-model");
  const bcrypt = require("bcrypt")
  const jwt = require("jsonwebtoken");
- 
-  
 
 module.exports = async function(req, res, next){
      if(!req.cookies.token){

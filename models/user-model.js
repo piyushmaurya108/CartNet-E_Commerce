@@ -8,6 +8,13 @@ const userSchema =  mongoose.Schema({
     },
     email :String , 
     password : String ,
+
+    role: {
+    type: String,
+    enum: ["user", "admin"],
+    default: "user"
+  },
+  
     cart: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: "product"
