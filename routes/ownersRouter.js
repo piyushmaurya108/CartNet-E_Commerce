@@ -15,9 +15,9 @@ router.get("/", function (req, res) {
 //  sirf develpoment enviroment me ho
 //  paye ga 
 
-//if( process.env.NODE_ENV === "development" ) {
+// if( process.env.NODE_ENV === "production" ) {
 
-   console.log(process.env.NODE_ENV);
+//    console.log(process.env.NODE_ENV);
 router.get("/create", async function (req, res) {
    let owners =  await ownerModel.find()
    if(owners.length> 0) { return res
@@ -35,7 +35,7 @@ let{fullname ,
 
    res.status(201).send("we created a new owner ") ;
 });
-//}
+// }
 // router.get("/admin", async function (req, res) {
 //     let success =  req.flash("success");
 //     res.render("createproduct",{success});

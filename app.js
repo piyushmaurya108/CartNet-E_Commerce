@@ -15,6 +15,7 @@ const indexRouter = require("./routes/index");
 
 // by this all var in  .env in acceed by appjs
 require("dotenv").config();
+console.log("NODE_ENV:", process.env.NODE_ENV);
 
 
 app.use(express.json());
