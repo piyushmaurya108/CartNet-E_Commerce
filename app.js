@@ -38,4 +38,13 @@ app.use("/users", usersRouter) ;
 app.use("/products",productsRouter) ;
 app.use("/",indexRouter) ;
 
-app.listen(3000);
+
+// At the very bottom of app.js
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(3000, () => {
+        console.log('Server is running on port 3000');
+    });
+}
+
+// Crucial for Vercel deployment: Export the app!
+module.exports = app;
